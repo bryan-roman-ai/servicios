@@ -18,6 +18,11 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Bryan Román · Finanzas, datos y automatización","url":"https://bryan-roman-ai.github.io/servicios/","image":"https://bryan-roman-ai.github.io/servicios/og.png","areaServed":["EC","CO","PE","MX","CL","ES","US"],"address":{"@type":"PostalAddress","addressLocality":"Cuenca","addressCountry":"EC"},"founder":{"@type":"Person","name":"Bryan Román","sameAs":["https://www.linkedin.com/in/bryan-roman-ai"]},
  "makesOffer":[
+  {"@type":"Offer","name":"Plan de negocio: Cafetería (Excel)","price":"9","priceCurrency":"USD","url":"https://bryanroman.gumroad.com/l/plan-de-negocio-cafeteria"},
+  {"@type":"Offer","name":"Plan de negocio: Comida rápida (Excel)","price":"9","priceCurrency":"USD","url":"https://bryanroman.gumroad.com/l/plan-de-negocio-comida-rapida"},
+  {"@type":"Offer","name":"Plan de negocio: Tienda de ropa (Excel)","price":"9","priceCurrency":"USD","url":"https://bryanroman.gumroad.com/l/plan-de-negocio-tienda-de-ropa"},
+  {"@type":"Offer","name":"Plan de negocio: Frutas y verduras (Excel)","price":"9","priceCurrency":"USD","url":"https://bryanroman.gumroad.com/l/plan-de-negocio-frutas-y-verduras"},
+  {"@type":"Offer","name":"Plan de negocio: Productos de limpieza (Excel)","price":"9","priceCurrency":"USD","url":"https://bryanroman.gumroad.com/l/plan-de-negocio-productos-de-limpieza"},
   {"@type":"Offer","name":"Presupuesto Anual 2027 (Excel)","price":"9","priceCurrency":"USD","url":"https://bryanroman.gumroad.com/l/presupuesto-anual-2027"},
   {"@type":"Offer","name":"Diagnóstico de caja","price":"60","priceCurrency":"USD"},
   {"@type":"Offer","name":"Excel a reporte automático","price":"150","priceCurrency":"USD"},
@@ -60,6 +65,11 @@
   summary { cursor: pointer; font-weight: 600; color: var(--fg); }
   details p { color: var(--muted); margin-top: 10px; }
   .muted { color: var(--muted); font-size: .9rem; }
+  .planes { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin:16px 0 32px; }
+  .plan { display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px; overflow:hidden; color:var(--fg); text-decoration:none; }
+  .plan:hover, .plan:focus-visible { border-color:var(--gold); }
+  .plan img { display:block; width:100%; height:auto; }
+  .plan span { display:block; padding:12px 14px; font-family:var(--display); font-weight:700; font-size:15px; }
 </style>
 </head>
 <body>
@@ -100,6 +110,16 @@
   </section>
 
   <section id="plantillas">
+    <h2>¿Vas a abrir un negocio? Ponlo en números primero</h2>
+    <p>Planes de negocio en Excel y Google Sheets para cualquier país y moneda: cuánto invertir, cuánto vender para no perder, en qué mes empiezas a ganar y en cuál te puedes quedar sin caja. Incluyen manual en PDF. ¿Tienes una duda de tu país? Déjanos tu mensaje.</p>
+    <div class="planes">
+        <a class="plan" href="https://bryanroman.gumroad.com/l/plan-de-negocio-cafeteria" target="_blank" rel="noopener"><img src="img/planes/cafeteria.png" alt="Plan de negocio: cafetería en Excel" width="1280" height="720" loading="lazy"><span>Cafetería · USD 9</span></a>
+        <a class="plan" href="https://bryanroman.gumroad.com/l/plan-de-negocio-comida-rapida" target="_blank" rel="noopener"><img src="img/planes/comida-rapida.png" alt="Plan de negocio: comida rápida en Excel" width="1280" height="720" loading="lazy"><span>Comida rápida · USD 9</span></a>
+        <a class="plan" href="https://bryanroman.gumroad.com/l/plan-de-negocio-tienda-de-ropa" target="_blank" rel="noopener"><img src="img/planes/tienda-ropa.png" alt="Plan de negocio: tienda de ropa en Excel" width="1280" height="720" loading="lazy"><span>Tienda de ropa · USD 9</span></a>
+        <a class="plan" href="https://bryanroman.gumroad.com/l/plan-de-negocio-frutas-y-verduras" target="_blank" rel="noopener"><img src="img/planes/frutas-verduras.png" alt="Plan de negocio: frutas y verduras en Excel" width="1280" height="720" loading="lazy"><span>Frutas y verduras · USD 9</span></a>
+        <a class="plan" href="https://bryanroman.gumroad.com/l/plan-de-negocio-productos-de-limpieza" target="_blank" rel="noopener"><img src="img/planes/productos-limpieza.png" alt="Plan de negocio: productos de limpieza en Excel" width="1280" height="720" loading="lazy"><span>Productos de limpieza · USD 9</span></a>
+    </div>
+
     <h2>Plantillas descargables</h2>
     <div class="grid">
       <div class="product">
