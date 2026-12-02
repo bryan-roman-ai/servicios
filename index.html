@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bryan Román · Finanzas, datos y automatización</title>
+<meta name="description" content="Economista con 8 años en banca. Convierto Excel desordenado en reportes automáticos, flujos de caja y análisis de crédito para pymes en Latinoamérica.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+  /* Layout: una columna de lectura; servicios y plantillas en grilla responsive. */
+  :root { --bg:#0F1B2D; --panel:#172840; --panel-2:#1C3150; --fg:#E6ECF4; --muted:#9FB0C6; --gold:#D4A853; --line:#2A3F5C;
+          --display:'Montserrat', 'Arial', sans-serif; --body:'Inter', 'Arial', sans-serif; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 var(--body); }
+  .wrap { max-width: 980px; margin: 0 auto; padding-block: 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 56px; }
+  h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; line-height: 1.1; }
+  h1 span { color: var(--gold); }
+  h2 { font-size: 1.5rem; font-weight: 800; margin-bottom: 16px; }
+  h3 { font-size: 1.05rem; font-weight: 700; }
+  p { margin: 0; max-width: 65ch; }
+  .lead { color: var(--muted); font-size: 1.1rem; margin-top: 16px; }
+  .eyebrow { font: 700 .8rem/1 var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .cta { display: inline-block; background: var(--gold); color: var(--bg); font: 700 .95rem/1 var(--display); padding: 14px 22px; border-radius: 10px; text-decoration: none; }
+  .cta-ghost { display: inline-block; border: 1px solid var(--line); background: var(--panel); color: var(--fg); font: 700 .95rem/1 var(--display); padding: 14px 22px; border-radius: 10px; text-decoration: none; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 10px; align-content: start; }
+  .card .price { font-family: var(--display); font-weight: 700; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .card ul { margin: 0; padding-left: 18px; color: var(--muted); }
+  .product { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--gold); border-radius: 16px; padding: 26px; display: grid; gap: 14px; }
+  .tag { display: inline-block; width: fit-content; font: 700 .72rem/1 var(--display); letter-spacing: .08em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold); border-radius: 999px; padding: 6px 12px; }
+  .proof { display: grid; gap: 12px; }
+  .proof a { color: var(--fg); text-decoration-color: var(--gold); text-underline-offset: 3px; }
+  .proof a:focus-visible, .cta:focus-visible, .cta-ghost:focus-visible, summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .steps { counter-reset: s; display: grid; gap: 12px; padding: 0; margin: 0; list-style: none; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 2.2rem 1fr; gap: 10px; align-items: start; }
+  .steps li::before { content: counter(s); font: 800 1rem/2.2rem var(--display); color: var(--bg); background: var(--gold); border-radius: 50%; width: 2.2rem; height: 2.2rem; text-align: center; }
+  .faq { display: grid; gap: 10px; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+  summary { cursor: pointer; font-weight: 600; color: var(--fg); }
+  details p { color: var(--muted); margin-top: 10px; }
+  .muted { color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<!-- Precios aprobados por Bryan el 1-dic-2026. Enlaces de compra verificados (HTTP 200) el 1-dic-2026. -->
+<main class="wrap">
+  <header>
+    <div class="eyebrow">Finanzas · Datos · Automatización</div>
+    <h1>Tus números claros y <span>tus reportes en automático</span></h1>
+    <p class="lead">Soy Bryan Román, economista con Magíster en Transformación Digital y 8 años en banca (crédito e inversiones). Ayudo a pequeños negocios a dejar de pelear con el Excel: flujo de caja, análisis de crédito y reportes que se actualizan solos con Python e inteligencia artificial.</p>
+    <div class="actions">
+      <a class="cta" href="https://www.linkedin.com/in/bryan-roman-ai" target="_blank" rel="noopener">Escríbeme por LinkedIn</a>
+      <a class="cta-ghost" href="#plantillas">Ver Kit Financiero Pyme</a>
+    </div>
+  </header>
+
+  <section id="servicios">
+    <h2>Servicios a medida</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Diagnóstico de caja</h3>
+        <p>Tu flujo de caja a 12 meses, punto de equilibrio y lo que realmente te cuesta tu crédito, armado con tus datos.</p>
+        <ul><li>Entrega en 3 a 5 días</li><li>Archivo editable + resumen de 1 página</li></ul>
+        <span class="price">Desde USD 60</span>
+      </div>
+      <div class="card">
+        <h3>Excel a reporte automático</h3>
+        <p>Junto tus archivos sueltos, limpio los datos y dejo un reporte que se arma solo cada semana o mes.</p>
+        <ul><li>Python + Google Sheets o Excel</li><li>Documentado para que lo uses sin mí</li></ul>
+        <span class="price">Desde USD 150</span>
+      </div>
+      <div class="card">
+        <h3>Reporte mensual (iguala)</h3>
+        <p>Cada mes recibes tu reporte de ventas, caja y alertas, sin mover un dedo. Ajustes incluidos.</p>
+        <ul><li>Pago mensual fijo</li><li>Cancelas cuando quieras</li></ul>
+        <span class="price">Desde USD 80/mes</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="plantillas">
+    <h2>Plantillas descargables</h2>
+    <div class="product">
+      <span class="tag">Excel + Google Sheets · 904 fórmulas verificadas</span>
+      <h3>Kit Financiero Pyme</h3>
+      <p>Descubre en 10 minutos si tu negocio aguanta los próximos 12 meses y cuánto te cuesta de verdad tu préstamo. Llenas una sola hoja (celdas amarillas) y se calculan solos el flujo de caja con gráficos, el punto de equilibrio con y sin crédito, la tabla francesa hasta 120 cuotas y el resumen con alerta automática.</p>
+      <p class="price" style="font-family:var(--display);font-weight:700;color:var(--gold);">Español USD 12 <span class="muted" style="font-weight:400;">· edición en inglés desde USD 9</span></p>
+      <div class="actions" style="margin-top:4px;">
+        <a class="cta" href="https://go.hotmart.com/L108723614K" target="_blank" rel="noopener">Comprar en español (Hotmart · USD 12)</a>
+        <a class="cta-ghost" href="https://bryanroman.gumroad.com/l/small-business-financial-kit" target="_blank" rel="noopener">English edition (Gumroad · from USD 9)</a>
+      </div>
+      <p class="muted">Incluye ejemplo completo de una cafetería ficticia. Herramienta educativa de planificación.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Cómo trabajo</h2>
+    <ol class="steps">
+      <li><p>Me cuentas el problema por mensaje y me compartes un ejemplo de tus archivos (puedes anonimizar los nombres si prefieres).</p></li>
+      <li><p>Te envío propuesta con precio cerrado, entregables y plazo.</p></li>
+      <li><p>Trabajo por avances: cada entrega llega por escrito, sin reuniones obligatorias.</p></li>
+      <li><p>Recibes los archivos, la documentación y una explicación clara de cada resultado.</p></li>
+    </ol>
+  </section>
+
+  <section class="proof">
+    <h2>Proyectos publicados</h2>
+    <p><a href="https://bryan-roman-ai.github.io/econometria-morosidad-ecuador/" target="_blank" rel="noopener">Econometría de la morosidad del crédito de consumo en Ecuador (2003-2025)</a> — datos oficiales, limpieza en Python y modelos con errores robustos.</p>
+    <p><a href="https://bryan-roman-ai.github.io/costo-real-credito/" target="_blank" rel="noopener">Costo Real del Crédito</a> — simulador web open source con tasas oficiales de Ecuador, Colombia y Perú y 50 pruebas automáticas.</p>
+  </section>
+
+  <section>
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq">
+      <details>
+        <summary>¿Necesito saber programar para usar tus reportes o plantillas?</summary>
+        <p>No. Todo se entrega en Excel o Google Sheets listo para usar, o con un botón/proceso simple y una guía corta paso a paso.</p>
+      </details>
+      <details>
+        <summary>¿Cómo proteges la información de mi negocio?</summary>
+        <p>Nunca publico datos de clientes. Si lo prefieres, podemos trabajar inicialmente con archivos anonimizados y luego conectarlo a tus datos reales.</p>
+      </details>
+      <details>
+        <summary>¿Trabajas solo en Ecuador o también con otros países?</summary>
+        <p>Trabajo 100 % remoto, así que puedo atender negocios de cualquier país de Latinoamérica, Estados Unidos o España, con entregas por escrito.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer class="muted">Bryan Román · Cuenca, Ecuador · Trabajo 100 % remoto. Herramientas educativas y de planificación; no reemplazan la asesoría contable o legal.</footer>
+</main>
+</body>
+</html>
