@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Test gratis de 5 minutos: tu frase de marca, tu perfil, tu ritmo semanal y tu archivo ADN de marca listo para tus agentes de IA. Tus respuestas no salen de tu dispositivo.">
+  <meta property="og:title" content="Test del ADN de tu Marca Personal (gratis)">
+  <meta property="og:description" content="7 preguntas, 5 minutos: tu frase de marca, tu perfil y tu ADN listo para tus agentes de IA.">
+  <meta property="og:image" content="https://bryan-roman-ai.github.io/servicios/img/pack-agentes-1280x720.png">
+  <meta property="og:url" content="https://bryan-roman-ai.github.io/servicios/test-adn/">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Test del ADN de tu Marca Personal · Tu Agencia de Marca Personal con IA</title>
+  <style>
+    :root {
+      --bg: #F6F5F0;
+      --surface: #FFFFFF;
+      --surface-soft: #F1EFE8;
+      --ink: #182026;
+      --ink-muted: #4A5560;
+      --border: #D7D3C8;
+      --border-strong: #B6B0A1;
+      --accent: #0F5C5C;
+      --accent-hover: #0A4343;
+      --accent-soft: #E7F3F2;
+      --accent-border: #8BBDBB;
+      --error-bg: #FDF1F0;
+      --error-ink: #9B1C1C;
+      --error-border: #E5A4A0;
+      --ok-bg: #EAF6EE;
+      --ok-ink: #14532D;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 6px 24px rgba(24, 32, 38, 0.06);
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 18px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Accesibilidad: foco claro y visible */
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      font-weight: 700;
+      text-decoration: none;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Contenedor principal */
+    .shell {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 44px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Encabezado superior */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.01em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .privacy-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    /* Barra de progreso */
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Tarjeta principal */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.is-active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .screen.is-active { animation: none; }
+      .progress-fill { transition: none; }
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      line-height: 1.22;
+      margin: 0 0 12px;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+
+    h2 {
+      font-size: 1.38rem;
+      line-height: 1.28;
+      margin: 0 0 10px;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    h3 {
+      font-size: 1.08rem;
+      line-height: 1.35;
+      margin: 0 0 8px;
+      color: var(--ink);
+    }
+
+    h1:focus, h2:focus {
+      outline: none;
+    }
+
+    .lead {
+      font-size: 1.02rem;
+      color: var(--ink-muted);
+      margin: 0 0 22px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    /* Lista de beneficios en portada */
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      font-size: 0.96rem;
+    }
+
+    .check-icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    /* Campos de formulario */
+    .field-group {
+      margin-bottom: 22px;
+    }
+
+    .field-group:last-of-type {
+      margin-bottom: 8px;
+    }
+
+    label.field-label,
+    legend.field-label {
+      display: block;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+      margin-bottom: 8px;
+      padding: 0;
+    }
+
+    .field-hint {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin: -4px 0 10px;
+    }
+
+    fieldset {
+      border: 0;
+      padding: 0;
+      margin: 0 0 22px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      font-family: var(--font);
+      font-size: 1rem;
+      line-height: 1.45;
+      color: var(--ink);
+      background: #FFFFFF;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      min-height: 52px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+      outline: none;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #6B7580;
+    }
+
+    /* Opciones tipo tarjeta (radio / botones accesibles) */
+    .option-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .option-grid.cols-2 {
+      grid-template-columns: 1fr;
+    }
+
+    .choice-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px 16px;
+      min-height: 54px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .choice-card:hover {
+      border-color: var(--accent-border);
+      background: #FAFDFC;
+    }
+
+    .choice-card input[type="radio"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border: 2px solid var(--border-strong);
+      border-radius: 50%;
+      margin: 2px 0 0;
+      background: #FFFFFF;
+      display: grid;
+      place-content: center;
+      cursor: pointer;
+    }
+
+    .choice-card input[type="radio"]::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      transform: scale(0);
+      transition: transform 0.12s ease;
+    }
+
+    .choice-card input[type="radio"]:checked {
+      border-color: var(--accent);
+    }
+
+    .choice-card input[type="radio"]:checked::before {
+      transform: scale(1);
+    }
+
+    .choice-card.is-selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .choice-title {
+      display: block;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+    }
+
+    .choice-desc {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Chips de adjetivos (Paso 4) */
+    .chip-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .chip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .chip-btn {
+      font-family: var(--font);
+      text-align: left;
+      padding: 13px 14px;
+      min-height: 58px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #FFFFFF;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      border-color: var(--accent-border);
+      background: #FAFDFC;
+    }
+
+    .chip-btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .chip-word {
+      font-weight: 700;
+      font-size: 0.98rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .chip-mark {
+      font-size: 0.9rem;
+      color: var(--accent);
+      font-weight: 800;
+      opacity: 0;
+    }
+
+    .chip-btn[aria-pressed="true"] .chip-mark {
+      opacity: 1;
+    }
+
+    .chip-meaning {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+
+    /* Alertas de validación y estado */
+    .alert {
+      display: none;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin: 14px 0 0;
+    }
+
+    .alert.is-visible {
+      display: block;
+    }
+
+    .alert-error {
+      background: var(--error-bg);
+      color: var(--error-ink);
+      border: 1px solid var(--error-border);
+    }
+
+    .alert-ok {
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border: 1px solid #9BD3AF;
+    }
+
+    /* Botones */
+    .actions {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      font-family: var(--font);
+      font-size: 1rem;
+      font-weight: 700;
+      min-height: 54px;
+      padding: 14px 22px;
+      border-radius: var(--radius-md);
+      border: 2px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      text-align: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-soft);
+      border-color: var(--ink-muted);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--accent);
+      border-color: transparent;
+      min-height: 46px;
+      padding: 10px 14px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--accent-soft);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* Pantalla de resultados */
+    .result-stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .result-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      background: #FFFFFF;
+    }
+
+    .result-box.is-highlight {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .result-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .brand-phrase {
+      font-size: 1.24rem;
+      line-height: 1.4;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .profile-name {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin: 0 0 8px;
+    }
+
+    .profile-desc {
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+
+    .sub-box {
+      background: var(--surface-soft);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .sub-box p {
+      margin: 4px 0 0;
+      font-size: 0.94rem;
+      color: var(--ink);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .download-actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    details.md-preview {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+    }
+
+    details.md-preview summary {
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      color: var(--accent);
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+    }
+
+    .md-code {
+      margin: 0;
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      background: #FFFFFF;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .pack-box {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 22px 18px;
+    }
+
+    .pack-box h3 {
+      color: #FFFFFF;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .pack-box p {
+      color: #DCE3E8;
+      margin: 0 0 16px;
+      font-size: 0.95rem;
+    }
+
+    .btn-pack {
+      background: #FFFFFF;
+      color: var(--ink);
+      border-color: #FFFFFF;
+    }
+
+    .btn-pack:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-soft);
+    }
+
+    .utility-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      margin-top: 8px;
+    }
+
+    .privacy-footer {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .other-network-wrap {
+      margin-top: 12px;
+      display: none;
+    }
+
+    .other-network-wrap.is-visible {
+      display: block;
+    }
+
+    /* Ajustes para pantallas medianas y grandes */
+    @media (min-width: 560px) {
+      .shell {
+        padding: 32px 24px 56px;
+      }
+
+      .card {
+        padding: 36px 34px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      h2 {
+        font-size: 1.55rem;
+      }
+
+      .option-grid.cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .chip-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .actions {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .actions .btn-primary {
+        min-width: 190px;
+      }
+
+      .download-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido-principal">Ir al contenido</a>
+
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand-tag">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Tu Agencia de Marca Personal con IA</span>
+      </div>
+      <div class="privacy-pill">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>100% en tu dispositivo</span>
+      </div>
+    </header>
+
+    <div id="barra-progreso" class="progress-wrap" hidden>
+      <div class="progress-meta">
+        <span id="progreso-texto">Pregunta 1 de 7</span>
+        <span id="progreso-porcentaje">14%</span>
+      </div>
+      <div
+        id="progreso-bar"
+        class="progress-track"
+        role="progressbar"
+        aria-label="Avance del test"
+        aria-valuemin="1"
+        aria-valuemax="7"
+        aria-valuenow="1"
+      >
+        <div id="progreso-relleno" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <main id="contenido-principal" class="card">
+      <!-- PANTALLA 0: BIENVENIDA -->
+      <section id="pantalla-inicio" class="screen is-active" aria-labelledby="titulo-inicio">
+        <span class="eyebrow">Herramienta gratuita · Toma unos 5 minutos</span>
+        <h1 id="titulo-inicio" tabindex="-1">Test del ADN de tu Marca Personal</h1>
+        <p class="lead">
+          Responde 7 preguntas sencillas y llévate tu hoja de marca lista para descargar, sin palabras complicadas y sin registrarte.
+        </p>
+
+        <ul class="check-list">
+          <li>
+            <span class="check-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span><strong>Tu frase de marca</strong> en una sola línea clara para explicar a qué te dedicas.</span>
+          </li>
+          <li>
+            <span class="check-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span><strong>Tu perfil, ritmo semanal y ruta de video</strong> adaptados a tu tiempo y a si quieres mostrar tu cara o no.</span>
+          </li>
+          <li>
+            <span class="check-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            </span>
+            <span><strong>Tu archivo ADN de marca (.md)</strong> listo para descargar o copiar y usarlo con tus agentes de IA.</span>
+          </li>
+        </ul>
+
+        <button type="button" id="btn-empezar" class="btn btn-primary btn-full">
+          Empezar el test
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+      </section>
+
+      <!-- PASO 1: OBJETIVO Y RED PRINCIPAL -->
+      <section id="paso-1" class="screen" aria-labelledby="titulo-paso-1">
+        <h2 id="titulo-paso-1" tabindex="-1">1. ¿Qué quieres lograr y dónde empezarás?</h2>
+        <p class="lead">Elige un solo objetivo principal y la red donde te sientes más cómodo para arrancar.</p>
+
+        <fieldset>
+          <legend class="field-label">Tu objetivo principal</legend>
+          <div class="option-grid">
+            <label class="choice-card">
+              <input type="radio" name="objetivo" value="empleo">
+              <span>
+                <span class="choice-title">Conseguir empleo</span>
+                <span class="choice-desc">Destacar en tu profesión, cambiar de trabajo o abrir mejores oportunidades.</span>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="objetivo" value="clientes">
+              <span>
+                <span class="choice-title">Conseguir clientes</span>
+                <span class="choice-desc">Que personas o negocios conozcan tu trabajo y te contraten.</span>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="objetivo" value="producto">
+              <span>
+                <span class="choice-title">Vender un producto</span>
+                <span class="choice-desc">Dar a conocer lo que creas, enseñas o vendes (físico o digital).</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="field-label">Tu red principal</legend>
+          <div class="option-grid cols-2">
+            <label class="choice-card">
+              <input type="radio" name="red" value="LinkedIn">
+              <span>
+                <span class="choice-title">LinkedIn</span>
+                <span class="choice-desc">Ideal para empleo y servicios.</span>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="red" value="Instagram">
+              <span>
+                <span class="choice-title">Instagram</span>
+                <span class="choice-desc">Tarjetas visuales y videos cortos.</span>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="red" value="TikTok">
+              <span>
+                <span class="choice-title">TikTok</span>
+                <span class="choice-desc">Videos cortos y directos.</span>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="red" value="YouTube">
+              <span>
+                <span class="choice-title">YouTube</span>
+                <span class="choice-desc">Videos que duran en el tiempo.</span>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="red" value="Facebook">
+              <span>
+                <span class="choice-title">Facebook</span>
+                <span class="choice-desc">Negocios locales y comunidades.</span>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="red" value="Otra">
+              <span>
+                <span class="choice-title">Otra red</span>
+                <span class="choice-desc">Escríbela abajo.</span>
+              </span>
+            </label>
+          </div>
+
+          <div id="otra-red-caja" class="other-network-wrap">
+            <label class="field-label" for="input-otra-red">¿Cuál red prefieres?</label>
+            <input type="text" id="input-otra-red" placeholder="Ej.: X, WhatsApp, Pinterest o un boletín por correo" autocomplete="off">
+          </div>
+        </fieldset>
+
+        <div id="error-1" class="alert alert-error" role="alert"></div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" data-nav="inicio">Volver al inicio</button>
+          <button type="button" class="btn btn-primary" data-next="1">Siguiente</button>
+        </div>
+      </section>
+
+      <!-- PASO 2: A QUIÉN AYUDAS Y QUÉ PROBLEMA RESUELVES -->
+      <section id="paso-2" class="screen" aria-labelledby="titulo-paso-2">
+        <h2 id="titulo-paso-2" tabindex="-1">2. ¿A quién ayudas y qué problema resuelves?</h2>
+        <p class="lead">Escríbelo como se lo contarías a un familiar en la sobremesa, sin palabras rebuscadas.</p>
+
+        <div class="field-group">
+          <label class="field-label" for="input-quien">¿A quién ayudas?</label>
+          <span class="field-hint">Piensa en personas reales (su oficio, etapa o situación).</span>
+          <input type="text" id="input-quien" placeholder="Ej.: dueños de pequeños negocios / personas que buscan cambiar de trabajo" autocomplete="off">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-que">¿Qué problema les resuelves o qué logran contigo?</label>
+          <span class="field-hint">Una frase corta y concreta.</span>
+          <input type="text" id="input-que" placeholder="Ej.: ordenar sus cuentas del mes sin enredarse / prepararse para entrevistas" autocomplete="off">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-como">¿Cómo lo haces? (opcional)</label>
+          <span class="field-hint">Si aún no lo tienes claro, déjalo vacío y lo afinas después.</span>
+          <input type="text" id="input-como" placeholder="Ej.: explicaciones paso a paso / asesorías prácticas de una hora" autocomplete="off">
+        </div>
+
+        <div id="error-2" class="alert alert-error" role="alert"></div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" data-prev="2">Anterior</button>
+          <button type="button" class="btn btn-primary" data-next="2">Siguiente</button>
+        </div>
+      </section>
+
+      <!-- PASO 3: 3 TEMAS QUE DOMINAS -->
+      <section id="paso-3" class="screen" aria-labelledby="titulo-paso-3">
+        <h2 id="titulo-paso-3" tabindex="-1">3. Escribe 3 temas que dominas</h2>
+        <p class="lead">Serán las 3 columnas de tu contenido. Piensa en lo que la gente ya suele preguntarte.</p>
+
+        <div class="field-group">
+          <label class="field-label" for="input-tema-1">Tema 1</label>
+          <input type="text" id="input-tema-1" placeholder="Ej.: Cómo ordenar un presupuesto en casa" autocomplete="off">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-tema-2">Tema 2</label>
+          <input type="text" id="input-tema-2" placeholder="Ej.: Errores comunes al cobrar por tu trabajo" autocomplete="off">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-tema-3">Tema 3</label>
+          <input type="text" id="input-tema-3" placeholder="Ej.: Herramientas sencillas para ahorrar tiempo" autocomplete="off">
+        </div>
+
+        <div id="error-3" class="alert alert-error" role="alert"></div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" data-prev="3">Anterior</button>
+          <button type="button" class="btn btn-primary" data-next="3">Siguiente</button>
+        </div>
+      </section>
+
+      <!-- PASO 4: TONO DE VOZ -->
+      <section id="paso-4" class="screen" aria-labelledby="titulo-paso-4">
+        <h2 id="titulo-paso-4" tabindex="-1">4. ¿Cómo quieres que suene tu marca?</h2>
+        <p class="lead">Elige entre <strong>3 y 5 palabras</strong> que describan tu forma natural de explicar las cosas.</p>
+
+        <div id="contador-tono" class="chip-counter" aria-live="polite">Elegiste 0 de 5 (mínimo 3)</div>
+
+        <div id="lista-adjetivos" class="chip-grid" role="group" aria-label="Palabras que describen tu tono">
+          <!-- Generado por JavaScript -->
+        </div>
+
+        <div id="error-4" class="alert alert-error" role="alert"></div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" data-prev="4">Anterior</button>
+          <button type="button" class="btn btn-primary" data-next="4">Siguiente</button>
+        </div>
+      </section>
+
+      <!-- PASO 5: HECHOS VERIFICABLES -->
+      <section id="paso-5" class="screen" aria-labelledby="titulo-paso-5">
+        <h2 id="titulo-paso-5" tabindex="-1">5. Hechos reales sobre ti</h2>
+        <p class="lead">Anota solo datos verdaderos que puedas respaldar. Llena al menos uno; lo que dejes vacío quedará marcado para completarlo después.</p>
+
+        <div class="field-group">
+          <label class="field-label" for="input-nombre">Tu nombre (opcional)</label>
+          <span class="field-hint">Solo sirve para ponerlo en el título de tu archivo descargable.</span>
+          <input type="text" id="input-nombre" placeholder="Ej.: Ana Morales" autocomplete="off">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-estudios">Estudios o formación</label>
+          <input type="text" id="input-estudios" placeholder="Ej.: Contadora pública, diplomado en impuestos" autocomplete="off">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-experiencia">Años de experiencia o trabajos relevantes</label>
+          <input type="text" id="input-experiencia" placeholder="Ej.: 8 años llevando cuentas de comercios locales" autocomplete="off">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="input-logro">Un logro real que puedas demostrar</label>
+          <textarea id="input-logro" rows="2" placeholder="Ej.: Ayudé a 12 tiendas del barrio a dejar al día sus declaraciones"></textarea>
+        </div>
+
+        <div id="error-5" class="alert alert-error" role="alert"></div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" data-prev="5">Anterior</button>
+          <button type="button" class="btn btn-primary" data-next="5">Siguiente</button>
+        </div>
+      </section>
+
+      <!-- PASO 6: ¿MUESTRAS LA CARA? -->
+      <section id="paso-6" class="screen" aria-labelledby="titulo-paso-6">
+        <h2 id="titulo-paso-6" tabindex="-1">6. ¿Te gustaría mostrar tu cara en los videos?</h2>
+        <p class="lead">No hay una respuesta correcta. Hoy se puede construir una marca sólida saliendo en cámara o sin salir.</p>
+
+        <fieldset>
+          <legend class="sr-only">Elige si mostrarás tu cara en videos</legend>
+          <div class="option-grid">
+            <label class="choice-card">
+              <input type="radio" name="cara" value="si">
+              <span>
+                <span class="choice-title">Sí, muestro mi cara</span>
+                <span class="choice-desc">Me animo a grabarme con el celular hablando a la cámara.</span>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="cara" value="a veces">
+              <span>
+                <span class="choice-title">A veces</span>
+                <span class="choice-desc">Prefiero combinar textos, mi voz o presentaciones y salir en cámara solo de vez en cuando.</span>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="cara" value="no">
+              <span>
+                <span class="choice-title">No, prefiero no mostrar mi cara</span>
+                <span class="choice-desc">Quiero compartir mis ideas con textos, gráficos, pantalla o animaciones.</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div id="error-6" class="alert alert-error" role="alert"></div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" data-prev="6">Anterior</button>
+          <button type="button" class="btn btn-primary" data-next="6">Siguiente</button>
+        </div>
+      </section>
+
+      <!-- PASO 7: TIEMPO POR SEMANA -->
+      <section id="paso-7" class="screen" aria-labelledby="titulo-paso-7">
+        <h2 id="titulo-paso-7" tabindex="-1">7. ¿Cuánto tiempo real tienes por semana?</h2>
+        <p class="lead">Es mucho mejor un ritmo pequeño que sí cumples cada semana, que un plan enorme que abandonas al mes.</p>
+
+        <fieldset>
+          <legend class="sr-only">Elige cuánto tiempo puedes dedicar cada semana</legend>
+          <div class="option-grid">
+            <label class="choice-card">
+              <input type="radio" name="tiempo" value="1-2">
+              <span>
+                <span class="choice-title">1 a 2 horas por semana</span>
+                <span class="choice-desc">Tengo agenda apretada; necesito un plan ligero y sostenible.</span>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="tiempo" value="3-5">
+              <span>
+                <span class="choice-title">3 a 5 horas por semana</span>
+                <span class="choice-desc">Puedo reservar un par de ratos fijos cada semana.</span>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="tiempo" value="mas-5">
+              <span>
+                <span class="choice-title">Más de 5 horas por semana</span>
+                <span class="choice-desc">Quiero dedicarle espacio constante para crear en varios formatos.</span>
+              </span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div id="error-7" class="alert alert-error" role="alert"></div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" data-prev="7">Anterior</button>
+          <button type="button" class="btn btn-primary" data-next="7">Ver mi ADN de marca</button>
+        </div>
+      </section>
+
+      <!-- PANTALLA FINAL: RESULTADOS -->
+      <section id="pantalla-resultado" class="screen" aria-labelledby="titulo-resultado">
+        <span class="eyebrow">Resultado de tu test</span>
+        <h1 id="titulo-resultado" tabindex="-1">Tu ADN de Marca Personal</h1>
+        <p class="lead">Aquí tienes el resumen claro de tu marca y tu archivo listo para guardar y usar.</p>
+
+        <div class="result-stack">
+          <!-- Frase de marca -->
+          <div class="result-box is-highlight">
+            <div class="result-label">Tu frase de marca</div>
+            <p id="res-frase" class="brand-phrase"></p>
+            <p id="res-frase-nota" class="field-hint" style="margin: 8px 0 0;"></p>
+          </div>
+
+          <!-- Perfil y ritmo -->
+          <div class="result-box">
+            <div class="result-label">Tu perfil de marca</div>
+            <h2 id="res-perfil-nombre" class="profile-name"></h2>
+            <p id="res-perfil-desc" class="profile-desc"></p>
+
+            <div class="sub-box">
+              <h3>Tu ritmo semanal realista</h3>
+              <p id="res-ritmo"></p>
+            </div>
+
+            <div class="sub-box">
+              <h3>Tus 3 temas principales</h3>
+              <div id="res-pilares" class="tag-row"></div>
+            </div>
+
+            <div class="sub-box">
+              <h3>Tu tono de voz</h3>
+              <div id="res-tono" class="tag-row"></div>
+            </div>
+          </div>
+
+          <!-- Ruta de video -->
+          <div class="result-box">
+            <div class="result-label">Ruta de video recomendada</div>
+            <h3 id="res-video-titulo"></h3>
+            <p id="res-video-desc" style="margin: 0; color: var(--ink);"></p>
+          </div>
+
+          <!-- Descargar / Copiar -->
+          <div class="result-box">
+            <div class="result-label">Tu documento listo</div>
+            <h3>Guarda tu archivo ADN de marca</h3>
+            <p style="margin: 0; font-size: 0.94rem; color: var(--ink-muted);">
+              Incluye tus respuestas en el formato oficial de la plantilla y marca con <code>[COMPLETAR con el Agente Estratega]</code> las secciones que faltan por afinar.
+            </p>
+
+            <div class="download-actions">
+              <button type="button" id="btn-descargar" class="btn btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Descargar mi ADN de marca (.md)
+              </button>
+              <button type="button" id="btn-copiar" class="btn btn-secondary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                Copiar al portapapeles
+              </button>
+            </div>
+
+            <div id="estado-copia" class="alert alert-ok" role="status" aria-live="polite"></div>
+
+            <details class="md-preview">
+              <summary>Ver el contenido completo de mi archivo ADN_DE_MARCA.md</summary>
+              <pre id="res-markdown" class="md-code"></pre>
+            </details>
+          </div>
+
+          <!-- Bloque final: Pack de 8 agentes -->
+          <div class="pack-box">
+            <h3>Este ADN es el archivo que leen tus 8 agentes de IA</h3>
+            <p>
+              En <strong>Tu Agencia de Marca Personal con IA</strong>, cada agente (Estratega, Investigador, Redactor, Diseñador, Editor de video, Community Manager, Analista y Guardián) lee este documento para ayudarte a preparar contenido con tu voz y tus hechos reales, sin sonar genérico.
+            </p>
+            <a href="https://bryanroman.gumroad.com/l/agencia-marca-personal-ia" class="btn btn-pack btn-full">
+              Conocer el pack de los 8 agentes
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+          </div>
+
+          <div class="utility-row">
+            <button type="button" id="btn-editar" class="btn btn-ghost">Editar mis respuestas</button>
+            <button type="button" id="btn-reiniciar" class="btn btn-ghost">Empezar de nuevo</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="privacy-footer">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+      <span>Tus respuestas no salen de tu dispositivo. Todo funciona en tu navegador sin enviar datos a ningún servidor.</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var TOTAL_PASOS = 7;
+
+      var ADJETIVOS = [
+        { palabra: "Cercano", desc: "Como charlar con un amigo", perfil: "cercano" },
+        { palabra: "Claro", desc: "Directo, sin rodeos", perfil: "maestro" },
+        { palabra: "Práctico", desc: "Pasos que se aplican hoy", perfil: "maestro" },
+        { palabra: "Confiable", desc: "Serio y sin exagerar", perfil: "analista" },
+        { palabra: "Didáctico", desc: "Explica con paciencia", perfil: "maestro" },
+        { palabra: "Honesto", desc: "Cuenta logros y tropiezos", perfil: "constructor" },
+        { palabra: "Ordenado", desc: "Con estructura y calma", perfil: "analista" },
+        { palabra: "Inspirador", desc: "Anima a dar el primer paso", perfil: "cercano" },
+        { palabra: "Analítico", desc: "Compara y revisa datos", perfil: "analista" },
+        { palabra: "Sencillo", desc: "Cero palabras difíciles", perfil: "cercano" },
+        { palabra: "Curioso", desc: "Prueba y comparte avances", perfil: "constructor" },
+        { palabra: "Firme", desc: "Opina claro y con respeto", perfil: "constructor" }
+      ];
+
+      var PERFILES = {
+        cercano: {
+          nombre: "El Experto Cercano",
+          descripcion: "Tu punto fuerte es explicar lo que sabes con calidez, como si estuvieras tomando un café con quien te escucha. Generas confianza sin sonar lejano ni complicado."
+        },
+        maestro: {
+          nombre: "El Maestro Práctico",
+          descripcion: "Conviertes lo difícil en pasos claros que cualquier persona puede aplicar ese mismo día. Tu contenido funciona como una guía útil que la gente guarda y vuelve a consultar."
+        },
+        constructor: {
+          nombre: "El Constructor en Público",
+          descripcion: "Muestras el camino mientras avanzas: lo que pruebas, lo que aprendes y cómo resuelves problemas reales. Esa transparencia conecta muy bien con quienes valoran los hechos."
+        },
+        analista: {
+          nombre: "El Analista Confiable",
+          descripcion: "Pones orden y criterio donde hay ruido: comparas opciones, explicas el porqué y respaldas cada idea con datos reales. Eres la referencia serena a la que se vuelve cuando hay dudas."
+        }
+      };
+
+      var estado = {
+        pantallaActual: "inicio",
+        objetivo: "",
+        red: "",
+        otraRed: "",
+        quien: "",
+        que: "",
+        como: "",
+        temas: ["", "", ""],
+        adjetivos: [],
+        nombre: "",
+        estudios: "",
+        experiencia: "",
+        logro: "",
+        cara: "",
+        tiempo: "",
+        markdownActual: ""
+      };
+
+      // Referencias DOM
+      var barraProgreso = document.getElementById("barra-progreso");
+      var progresoTexto = document.getElementById("progreso-texto");
+      var progresoPorcentaje = document.getElementById("progreso-porcentaje");
+      var progresoBar = document.getElementById("progreso-bar");
+      var progresoRelleno = document.getElementById("progreso-relleno");
+      var otraRedCaja = document.getElementById("otra-red-caja");
+      var inputOtraRed = document.getElementById("input-otra-red");
+      var listaAdjetivos = document.getElementById("lista-adjetivos");
+      var contadorTono = document.getElementById("contador-tono");
+
+      function limpiarTexto(valor) {
+        return String(valor || "").replace(/\s+/g, " ").trim();
+      }
+
+      function limpiarParaTabla(valor) {
+        return limpiarTexto(valor).replace(/\|/g, "/");
+      }
+
+      function quitarPuntoFinal(valor) {
+        return limpiarTexto(valor).replace(/[.]+$/, "");
+      }
+
+      function mostrarError(paso, mensaje) {
+        var el = document.getElementById("error-" + paso);
+        if (!el) return;
+        if (mensaje) {
+          el.textContent = mensaje;
+          el.classList.add("is-visible");
+        } else {
+          el.textContent = "";
+          el.classList.remove("is-visible");
+        }
+      }
+
+      function actualizarEstiloTarjetasRadio(nombreGrupo) {
+        var radios = document.querySelectorAll('input[type="radio"][name="' + nombreGrupo + '"]');
+        for (var i = 0; i < radios.length; i++) {
+          var card = radios[i].closest(".choice-card");
+          if (card) {
+            card.classList.toggle("is-selected", radios[i].checked);
+          }
+        }
+      }
+
+      function renderizarAdjetivos() {
+        listaAdjetivos.innerHTML = "";
+        for (var i = 0; i < ADJETIVOS.length; i++) {
+          var item = ADJETIVOS[i];
+          var seleccionado = estado.adjetivos.indexOf(item.palabra) !== -1;
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip-btn";
+          btn.setAttribute("aria-pressed", seleccionado ? "true" : "false");
+          btn.setAttribute("data-palabra", item.palabra);
+          btn.innerHTML =
+            '<span class="chip-word"><span>' + item.palabra + '</span><span class="chip-mark" aria-hidden="true">✓</span></span>' +
+            '<span class="chip-meaning">' + item.desc + '</span>';
+          btn.addEventListener("click", manejarClickAdjetivo);
+          listaAdjetivos.appendChild(btn);
+        }
+        actualizarContadorTono();
+      }
+
+      function actualizarContadorTono() {
+        var n = estado.adjetivos.length;
+        contadorTono.textContent = "Elegiste " + n + " de 5 (mínimo 3)";
+      }
+
+      function manejarClickAdjetivo(e) {
+        var btn = e.currentTarget;
+        var palabra = btn.getAttribute("data-palabra");
+        var idx = estado.adjetivos.indexOf(palabra);
+
+        if (idx !== -1) {
+          estado.adjetivos.splice(idx, 1);
+          btn.setAttribute("aria-pressed", "false");
+          mostrarError(4, "");
+        } else {
+          if (estado.adjetivos.length >= 5) {
+            mostrarError(4, "Ya elegiste 5 palabras. Toca una de las marcadas si quieres cambiarla.");
+            return;
+          }
+          estado.adjetivos.push(palabra);
+          btn.setAttribute("aria-pressed", "true");
+          mostrarError(4, "");
+        }
+        actualizarContadorTono();
+      }
+
+      function irAPantalla(idDestino) {
+        var pantallas = document.querySelectorAll(".screen");
+        for (var i = 0; i < pantallas.length; i++) {
+          pantallas[i].classList.remove("is-active");
+        }
+
+        var destino = document.getElementById(idDestino);
+        if (!destino) return;
+        destino.classList.add("is-active");
+        estado.pantallaActual = idDestino;
+
+        // Actualizar barra de progreso
+        var matchPaso = /^paso-(\d+)$/.exec(idDestino);
+        if (matchPaso) {
+          var numPaso = parseInt(matchPaso[1], 10);
+          var pct = Math.round((numPaso / TOTAL_PASOS) * 100);
+          barraProgreso.hidden = false;
+          progresoTexto.textContent = "Pregunta " + numPaso + " de " + TOTAL_PASOS;
+          progresoPorcentaje.textContent = pct + "%";
+          progresoBar.setAttribute("aria-valuenow", String(numPaso));
+          progresoRelleno.style.width = pct + "%";
+        } else {
+          barraProgreso.hidden = true;
+        }
+
+        // Subir al inicio suavemente y mover el foco al encabezado del paso
+        window.scrollTo({ top: 0, behavior: "auto" });
+        var encabezado = destino.querySelector("h1, h2");
+        if (encabezado) {
+          encabezado.focus();
+        }
+      }
+
+      function guardarYValidarPaso(numPaso) {
+        mostrarError(numPaso, "");
+
+        if (numPaso === 1) {
+          var objEl = document.querySelector('input[name="objetivo"]:checked');
+          var redEl = document.querySelector('input[name="red"]:checked');
+          estado.objetivo = objEl ? objEl.value : "";
+          estado.red = redEl ? redEl.value : "";
+          estado.otraRed = limpiarTexto(inputOtraRed.value);
+
+          if (!estado.objetivo) {
+            mostrarError(1, "Elige tu objetivo principal antes de seguir.");
+            return false;
+          }
+          if (!estado.red) {
+            mostrarError(1, "Elige cuál será tu red principal.");
+            return false;
+          }
+          if (estado.red === "Otra" && !estado.otraRed) {
+            mostrarError(1, "Escribe el nombre de la red que prefieres usar.");
+            inputOtraRed.focus();
+            return false;
+          }
+          return true;
+        }
+
+        if (numPaso === 2) {
+          estado.quien = quitarPuntoFinal(document.getElementById("input-quien").value);
+          estado.que = quitarPuntoFinal(document.getElementById("input-que").value);
+          estado.como = quitarPuntoFinal(document.getElementById("input-como").value);
+
+          if (!estado.quien) {
+            mostrarError(2, "Cuéntanos en pocas palabras a quién quieres ayudar.");
+            document.getElementById("input-quien").focus();
+            return false;
+          }
+          if (!estado.que) {
+            mostrarError(2, "Escribe qué problema resuelves o qué logran contigo.");
+            document.getElementById("input-que").focus();
+            return false;
+          }
+          return true;
+        }
+
+        if (numPaso === 3) {
+          var t1 = limpiarTexto(document.getElementById("input-tema-1").value);
+          var t2 = limpiarTexto(document.getElementById("input-tema-2").value);
+          var t3 = limpiarTexto(document.getElementById("input-tema-3").value);
+          estado.temas = [t1, t2, t3];
+
+          if (!t1 || !t2 || !t3) {
+            mostrarError(3, "Completa los 3 temas para armar tus pilares de contenido.");
+            if (!t1) document.getElementById("input-tema-1").focus();
+            else if (!t2) document.getElementById("input-tema-2").focus();
+            else document.getElementById("input-tema-3").focus();
+            return false;
+          }
+          return true;
+        }
+
+        if (numPaso === 4) {
+          if (estado.adjetivos.length < 3 || estado.adjetivos.length > 5) {
+            mostrarError(4, "Elige entre 3 y 5 palabras para definir tu tono.");
+            return false;
+          }
+          return true;
+        }
+
+        if (numPaso === 5) {
+          estado.nombre = limpiarTexto(document.getElementById("input-nombre").value);
+          estado.estudios = limpiarTexto(document.getElementById("input-estudios").value);
+          estado.experiencia = limpiarTexto(document.getElementById("input-experiencia").value);
+          estado.logro = limpiarTexto(document.getElementById("input-logro").value);
+
+          if (!estado.estudios && !estado.experiencia && !estado.logro) {
+            mostrarError(5, "Anota al menos un dato real (estudios, experiencia o logro) para que tus agentes no inventen nada.");
+            document.getElementById("input-estudios").focus();
+            return false;
+          }
+          return true;
+        }
+
+        if (numPaso === 6) {
+          var caraEl = document.querySelector('input[name="cara"]:checked');
+          estado.cara = caraEl ? caraEl.value : "";
+          if (!estado.cara) {
+            mostrarError(6, "Elige una opción sobre si te gustaría mostrar tu cara en video.");
+            return false;
+          }
+          return true;
+        }
+
+        if (numPaso === 7) {
+          var tiempoEl = document.querySelector('input[name="tiempo"]:checked');
+          estado.tiempo = tiempoEl ? tiempoEl.value : "";
+          if (!estado.tiempo) {
+            mostrarError(7, "Elige cuánto tiempo real puedes dedicar cada semana.");
+            return false;
+          }
+          return true;
+        }
+
+        return true;
+      }
+
+      function obtenerRedFinal() {
+        return estado.red === "Otra" ? estado.otraRed : estado.red;
+      }
+
+      function calcularPerfil() {
+        var puntos = {
+          cercano: 0,
+          maestro: 0,
+          constructor: 0,
+          analista: 0
+        };
+
+        // 1. Peso principal: adjetivos de tono
+        for (var i = 0; i < estado.adjetivos.length; i++) {
+          var palabra = estado.adjetivos[i];
+          for (var j = 0; j < ADJETIVOS.length; j++) {
+            if (ADJETIVOS[j].palabra === palabra) {
+              puntos[ADJETIVOS[j].perfil] += 3;
+            }
+          }
+        }
+
+        // 2. Objetivo
+        if (estado.objetivo === "empleo") {
+          puntos.analista += 2;
+          puntos.cercano += 1;
+        } else if (estado.objetivo === "clientes") {
+          puntos.cercano += 2;
+          puntos.maestro += 2;
+        } else if (estado.objetivo === "producto") {
+          puntos.constructor += 2;
+          puntos.maestro += 1;
+        }
+
+        // 3. Red principal
+        var red = estado.red;
+        if (red === "LinkedIn") puntos.analista += 1;
+        else if (red === "YouTube") puntos.maestro += 1;
+        else if (red === "TikTok") puntos.constructor += 1;
+        else if (red === "Instagram" || red === "Facebook") puntos.cercano += 1;
+
+        // 4. Cara y tiempo
+        if (estado.cara === "si") puntos.cercano += 1;
+        else if (estado.cara === "no") puntos.analista += 1;
+        else if (estado.cara === "a veces") puntos.maestro += 1;
+
+        if (estado.tiempo === "mas-5") puntos.constructor += 1;
+
+        // Elegir ganador de forma determinista
+        var orden = ["cercano", "maestro", "constructor", "analista"];
+        var mejorClave = orden[0];
+        var mejorPuntaje = puntos[mejorClave];
+        for (var k = 1; k < orden.length; k++) {
+          var clave = orden[k];
+          if (puntos[clave] > mejorPuntaje) {
+            mejorPuntaje = puntos[clave];
+            mejorClave = clave;
+          }
+        }
+        return PERFILES[mejorClave];
+      }
+
+      function calcularRitmo(redFinal) {
+        if (estado.tiempo === "1-2") {
+          return {
+            etiquetaTiempo: "1 a 2 horas",
+            resumen: "Con 1 a 2 horas por semana, enfócate en 1 idea útil cada semana en " + redFinal + ": prepara 1 publicación principal (texto, guía con tarjetas o video corto) y 1 pieza sencilla derivada, más 15 minutos en un solo bloque para responder comentarios."
+          };
+        }
+        if (estado.tiempo === "3-5") {
+          return {
+            etiquetaTiempo: "3 a 5 horas",
+            resumen: "Con 3 a 5 horas por semana, trabaja 1 idea fuerte cada semana y conviértela en 3 piezas para " + redFinal + " (1 publicación principal, 1 guía práctica o video corto y 1 pregunta o resumen), más 10 minutos en tres días para conversar con otras cuentas de tu tema."
+          };
+        }
+        return {
+          etiquetaTiempo: "Más de 5 horas",
+          resumen: "Con más de 5 horas por semana, desarrolla 2 ideas principales en " + redFinal + " y recíclalas en 4 a 5 piezas (publicaciones de fondo, videos cortos según tu ruta y una pieza de conversación), reservando media hora al final de la semana para ver qué tema gustó más."
+        };
+      }
+
+      function calcularRutaVideo() {
+        if (estado.cara === "si") {
+          return {
+            titulo: "Con tu cara y tu voz",
+            descripcion: "Graba videos cortos de 30 a 60 segundos con tu celular frente a una ventana con luz natural. Usa un guion corto en pantalla para no trabarte y agrega subtítulos grandes para quienes miran sin sonido."
+          };
+        }
+        if (estado.cara === "a veces") {
+          return {
+            titulo: "Solo voz (y cámara solo cuando tú quieras)",
+            descripcion: "Empieza narrando con tu propia voz sobre diapositivas limpias, notas en pantalla o ejemplos de tu trabajo, siempre con subtítulos claros. Cuando te sientas con ganas, suma un saludo breve mostrando tu cara."
+          };
+        }
+        return {
+          titulo: "Sin mostrar la cara",
+          descripcion: "Comparte tus ideas con tarjetas visuales, grabaciones de pantalla, esquemas sencillos o animaciones con texto grande. Puedes narrar con tu voz o usar voz sintética (avisando siempre cuando sea voz creada con IA)."
+        };
+      }
+
+      function construirMarkdown(perfil, ritmo, video) {
+        var FALTA = "[COMPLETAR con el Agente Estratega]";
+        var nombreTitulo = estado.nombre ? estado.nombre : FALTA;
+        var comoTexto = estado.como ? estado.como : FALTA;
+        var redFinal = obtenerRedFinal();
+
+        var chkEmpleo = estado.objetivo === "empleo" ? "☑" : "☐";
+        var chkClientes = estado.objetivo === "clientes" ? "☑" : "☐";
+        var chkProducto = estado.objetivo === "producto" ? "☑" : "☐";
+
+        var chkCaraSi = estado.cara === "si" ? "☑" : "☐";
+        var chkCaraNo = estado.cara === "no" ? "☑" : "☐";
+        var chkCaraVeces = estado.cara === "a veces" ? "☑" : "☐";
+
+        var vozLista = estado.adjetivos.join(", ");
+        if (estado.adjetivos.length < 5) {
+          vozLista += " · " + FALTA;
+        }
+
+        var estudios = estado.estudios ? estado.estudios : FALTA;
+        var experiencia = estado.experiencia ? estado.experiencia : FALTA;
+        var logro = estado.logro ? estado.logro : FALTA;
+
+        var lineas = [
+          "# ADN DE MARCA · " + nombreTitulo,
+          "*(Llénalo con ayuda del Agente Estratega. Este archivo lo leen todos tus agentes. Actualízalo cada 3 meses.)*",
+          "",
+          "## 1. Mi frase",
+          "Ayudo a **" + estado.quien + "** a **" + estado.que + "** con **" + comoTexto + "**.",
+          "",
+          "## 2. Objetivo y red principal",
+          "- Objetivo (elige uno): " + chkEmpleo + " conseguir empleo " + chkClientes + " conseguir clientes " + chkProducto + " vender un producto",
+          "- Red principal: " + redFinal + " · Red secundaria: " + FALTA,
+          "- Tiempo por semana para la marca: " + ritmo.etiquetaTiempo,
+          "",
+          "## 3. Mi público",
+          "- Quiénes son (3 rasgos): 1. " + estado.quien + " 2. " + FALTA + " 3. " + FALTA,
+          "- Sus problemas reales (3): 1. " + estado.que + " 2. " + FALTA + " 3. " + FALTA,
+          "",
+          "## 4. Pilares de contenido (3 o 4)",
+          "| Pilar | 5 temas |",
+          "|---|---|",
+          "| " + limpiarParaTabla(estado.temas[0]) + " | " + FALTA + " |",
+          "| " + limpiarParaTabla(estado.temas[1]) + " | " + FALTA + " |",
+          "| " + limpiarParaTabla(estado.temas[2]) + " | " + FALTA + " |",
+          "",
+          "## 5. Mi voz",
+          "- 5 adjetivos: " + vozLista,
+          '- 3 frases que yo diría: "' + FALTA + '" · "' + FALTA + '" · "' + FALTA + '"',
+          "- PALABRAS PROHIBIDAS: " + FALTA,
+          "",
+          "## 6. HECHOS VERIFICABLES (solo esto se puede afirmar sobre mí)",
+          "- Estudios: " + estudios,
+          "- Experiencia (años, cargos): " + experiencia,
+          "- Logros que puedo demostrar: " + logro,
+          "",
+          "## 7. Lo que mi marca NO hace",
+          "- Temas que no toco: " + FALTA,
+          "- Promesas que nunca hago: " + FALTA,
+          "- ¿Muestro mi cara? " + chkCaraSi + " sí " + chkCaraNo + " no " + chkCaraVeces + " a veces",
+          "",
+          "## 8. Identidad visual",
+          "- Colores (HEX): " + FALTA + " · Tipografías: " + FALTA + " · Estilo de imágenes: " + FALTA,
+          "",
+          "## 9. Bios",
+          "- LinkedIn: " + FALTA,
+          "- Instagram: " + FALTA,
+          "- TikTok / YouTube: " + FALTA,
+          "",
+          "---",
+          "## Punto de partida (según tu test)",
+          "- Perfil de marca: " + perfil.nombre,
+          "- Ritmo semanal realista: " + ritmo.resumen,
+          "- Ruta de video recomendada: " + video.titulo
+        ];
+
+        return lineas.join("\n") + "\n";
+      }
+
+      function minusculaInicialSiAplica(texto) {
+        if (!texto || texto.length < 2) return texto;
+        var segunda = texto.charAt(1);
+        if (segunda === segunda.toLowerCase() && segunda !== segunda.toUpperCase()) {
+          return texto.charAt(0).toLowerCase() + texto.slice(1);
+        }
+        return texto;
+      }
+
+      function mostrarResultados() {
+        var redFinal = obtenerRedFinal();
+        var perfil = calcularPerfil();
+        var ritmo = calcularRitmo(redFinal);
+        var video = calcularRutaVideo();
+        var markdown = construirMarkdown(perfil, ritmo, video);
+        estado.markdownActual = markdown;
+
+        // Frase de marca
+        var comoVisible = estado.como
+          ? estado.como
+          : "explicaciones claras sobre " + minusculaInicialSiAplica(estado.temas[0]);
+
+        var fraseEl = document.getElementById("res-frase");
+        fraseEl.textContent = "Ayudo a " + estado.quien + " a " + estado.que + " con " + comoVisible + ".";
+
+        var fraseNota = document.getElementById("res-frase-nota");
+        if (!estado.como) {
+          fraseNota.textContent = "Sugerencia automática para el cierre usando tu Tema 1. En tu archivo descargable quedó marcado para afinarlo con el Agente Estratega.";
+        } else {
+          fraseNota.textContent = "";
+        }
+
+        // Perfil y ritmo
+        document.getElementById("res-perfil-nombre").textContent = perfil.nombre;
+        document.getElementById("res-perfil-desc").textContent = perfil.descripcion;
+        document.getElementById("res-ritmo").textContent = ritmo.resumen;
+
+        // Pilares
+        var contPilares = document.getElementById("res-pilares");
+        contPilares.innerHTML = "";
+        for (var i = 0; i < estado.temas.length; i++) {
+          var spanPilar = document.createElement("span");
+          spanPilar.className = "tag";
+          spanPilar.textContent = (i + 1) + ". " + estado.temas[i];
+          contPilares.appendChild(spanPilar);
+        }
+
+        // Tono
+        var contTono = document.getElementById("res-tono");
+        contTono.innerHTML = "";
+        for (var j = 0; j < estado.adjetivos.length; j++) {
+          var spanTono = document.createElement("span");
+          spanTono.className = "tag";
+          spanTono.textContent = estado.adjetivos[j];
+          contTono.appendChild(spanTono);
+        }
+
+        // Ruta de video
+        document.getElementById("res-video-titulo").textContent = video.titulo;
+        document.getElementById("res-video-desc").textContent = video.descripcion;
+
+        // Previsualización Markdown
+        document.getElementById("res-markdown").textContent = markdown;
+
+        // Limpiar mensaje de copia previo
+        var estadoCopia = document.getElementById("estado-copia");
+        estadoCopia.textContent = "";
+        estadoCopia.classList.remove("is-visible");
+
+        irAPantalla("pantalla-resultado");
+      }
+
+      function descargarMarkdown() {
+        var contenido = estado.markdownActual;
+        if (!contenido) return;
+
+        var blob = new Blob([contenido], { type: "text/markdown;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var enlace = document.createElement("a");
+        enlace.href = url;
+        enlace.download = "ADN_DE_MARCA.md";
+        document.body.appendChild(enlace);
+        enlace.click();
+        document.body.removeChild(enlace);
+        setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1000);
+
+        mostrarAvisoEstado("¡Archivo ADN_DE_MARCA.md descargado! Búscalo en tu carpeta de Descargas.");
+      }
+
+      function mostrarAvisoEstado(texto) {
+        var el = document.getElementById("estado-copia");
+        el.textContent = texto;
+        el.classList.add("is-visible");
+      }
+
+      function copiarAlPortapapeles() {
+        var texto = estado.markdownActual;
+        if (!texto) return;
+
+        function fallbackCopiar() {
+          var area = document.createElement("textarea");
+          area.value = texto;
+          area.setAttribute("readonly", "");
+          area.style.position = "fixed";
+          area.style.left = "-9999px";
+          document.body.appendChild(area);
+          area.select();
+          var exito = false;
+          try {
+            exito = document.execCommand("copy");
+          } catch (err) {
+            exito = false;
+          }
+          document.body.removeChild(area);
+          if (exito) {
+            mostrarAvisoEstado("¡Copiado al portapapeles! Ya puedes pegarlo en tu bloc de notas o con tus agentes.");
+          } else {
+            mostrarAvisoEstado("No se pudo copiar automáticamente. Abre la vista previa de abajo para seleccionarlo o usa el botón de descarga.");
+          }
+        }
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(texto).then(
+            function () {
+              mostrarAvisoEstado("¡Copiado al portapapeles! Ya puedes pegarlo en tu bloc de notas o con tus agentes.");
+            },
+            fallbackCopiar
+          );
+        } else {
+          fallbackCopiar();
+        }
+      }
+
+      function reiniciarTest() {
+        estado = {
+          pantallaActual: "inicio",
+          objetivo: "",
+          red: "",
+          otraRed: "",
+          quien: "",
+          que: "",
+          como: "",
+          temas: ["", "", ""],
+          adjetivos: [],
+          nombre: "",
+          estudios: "",
+          experiencia: "",
+          logro: "",
+          cara: "",
+          tiempo: "",
+          markdownActual: ""
+        };
+
+        var radios = document.querySelectorAll('input[type="radio"]');
+        for (var i = 0; i < radios.length; i++) {
+          radios[i].checked = false;
+        }
+        actualizarEstiloTarjetasRadio("objetivo");
+        actualizarEstiloTarjetasRadio("red");
+        actualizarEstiloTarjetasRadio("cara");
+        actualizarEstiloTarjetasRadio("tiempo");
+        otraRedCaja.classList.remove("is-visible");
+
+        var textos = document.querySelectorAll('input[type="text"], textarea');
+        for (var j = 0; j < textos.length; j++) {
+          textos[j].value = "";
+        }
+
+        for (var p = 1; p <= TOTAL_PASOS; p++) {
+          mostrarError(p, "");
+        }
+
+        renderizarAdjetivos();
+        irAPantalla("pantalla-inicio");
+      }
+
+      // Eventos iniciales
+      document.getElementById("btn-empezar").addEventListener("click", function () {
+        irAPantalla("paso-1");
+      });
+
+      var btnsInicio = document.querySelectorAll('[data-nav="inicio"]');
+      for (var b = 0; b < btnsInicio.length; b++) {
+        btnsInicio[b].addEventListener("click", function () {
+          irAPantalla("pantalla-inicio");
+        });
+      }
+
+      var btnsPrev = document.querySelectorAll("[data-prev]");
+      for (var p = 0; p < btnsPrev.length; p++) {
+        btnsPrev[p].addEventListener("click", function (e) {
+          var actual = parseInt(e.currentTarget.getAttribute("data-prev"), 10);
+          if (actual > 1) {
+            irAPantalla("paso-" + (actual - 1));
+          }
+        });
+      }
+
+      var btnsNext = document.querySelectorAll("[data-next]");
+      for (var n = 0; n < btnsNext.length; n++) {
+        btnsNext[n].addEventListener("click", function (e) {
+          var actual = parseInt(e.currentTarget.getAttribute("data-next"), 10);
+          if (!guardarYValidarPaso(actual)) return;
+          if (actual < TOTAL_PASOS) {
+            irAPantalla("paso-" + (actual + 1));
+          } else {
+            mostrarResultados();
+          }
+        });
+      }
+
+      // Cambio en radios
+      var todosRadios = document.querySelectorAll('input[type="radio"]');
+      for (var r = 0; r < todosRadios.length; r++) {
+        todosRadios[r].addEventListener("change", function (e) {
+          var nombre = e.target.name;
+          actualizarEstiloTarjetasRadio(nombre);
+          if (nombre === "red") {
+            var esOtra = e.target.value === "Otra";
+            otraRedCaja.classList.toggle("is-visible", esOtra);
+            if (esOtra) {
+              inputOtraRed.focus();
+            }
+          }
+        });
+      }
+
+      // Acciones en pantalla de resultados
+      document.getElementById("btn-descargar").addEventListener("click", descargarMarkdown);
+      document.getElementById("btn-copiar").addEventListener("click", copiarAlPortapapeles);
+      document.getElementById("btn-editar").addEventListener("click", function () {
+        irAPantalla("paso-1");
+      });
+      document.getElementById("btn-reiniciar").addEventListener("click", reiniciarTest);
+
+      // Permitir avanzar con Enter en campos de texto simples (cuando están en el último campo o único)
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter") return;
+        var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+        if (tag !== "input" || e.target.type !== "text") return;
+        var pantalla = e.target.closest(".screen.is-active");
+        if (!pantalla) return;
+        var btnSig = pantalla.querySelector("[data-next]");
+        if (btnSig) {
+          e.preventDefault();
+          btnSig.click();
+        }
+      });
+
+      // Inicializar lista de adjetivos
+      renderizarAdjetivos();
+    })();
+  </script>
+<script data-goatcounter="https://bryan-roman-ai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
