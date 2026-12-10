@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Abriendo las plantillas…</title>
+<!-- 10-dic-2026: página de paso YouTube (El Costo del Mundo) → herramienta. Cuenta con el píxel de GoatCounter
+     y redirige cuando el conteo termina (máx. 2,5 s), para no perder visitas en conexiones móviles lentas. -->
+<noscript><meta http-equiv="refresh" content="1;url=/servicios/"></noscript>
+<style>body{font-family:system-ui,sans-serif;background:#0D1117;color:#e6edf3;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#FFD700}</style>
+</head><body>
+<p>Abriendo las plantillas… <a href="/servicios/">toca aquí si no abre</a></p>
+<noscript><img src="https://bryan-roman-ai.goatcounter.com/count?p=/servicios/yt/costo/plantillas/" alt="" width="1" height="1"></noscript>
+<script>
+(function () {
+  var dest = "/servicios/", done = false;
+  function go() { if (!done) { done = true; location.replace(dest); } }
+  var px = new Image();
+  px.onload = px.onerror = go;
+  px.src = "https://bryan-roman-ai.goatcounter.com/count?p=" + encodeURIComponent(location.pathname) +
+           "&t=" + encodeURIComponent(document.title) + "&r=" + encodeURIComponent(document.referrer) +
+           "&s=" + screen.width + "&rnd=" + Math.random().toString(36).slice(2);
+  setTimeout(go, 2500);
+})();
+</script>
+</body></html>
