@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /cp/
+Disallow: /yt/
+Disallow: /afiliados/
+
+Sitemap: https://bryan-roman-ai.github.io/servicios/sitemap.xml

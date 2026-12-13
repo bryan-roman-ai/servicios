@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casos reales y arquitectura verificable · Bryan Román</title>
+<meta name="description" content="Sistemas construidos y verificables: estudios reproducibles sobre pymes e IA en Ecuador, arquitectura LOPDP con 59 pruebas, sistemas multiagente con QA anti-alucinación, simuladores y APKs Android propias.">
+<link rel="canonical" href="https://bryan-roman-ai.github.io/servicios/casos/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bryan-roman-ai.github.io/servicios/casos/">
+<meta property="og:title" content="Casos reales de IA, Datos, Seguridad LOPDP y Apps · Bryan Román">
+<meta property="og:description" content="Proyectos reales con código abierto, pruebas automatizadas y fuentes verificadas.">
+<meta property="og:image" content="https://bryan-roman-ai.github.io/servicios/og.png">
+<meta property="og:locale" content="es_EC">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../b2b.css">
+</head>
+<body>
+<nav class="topbar" aria-label="Navegación principal">
+  <div class="topbar-inner">
+    <a class="brand" href="../">Bryan Román <span>· IA y Datos</span></a>
+    <div class="nav">
+      <a href="../">Inicio</a>
+      <a href="../formacion-ia/">Formación IA</a>
+      <a href="../consultoria-ia/">Consultoría</a>
+      <a href="./" aria-current="page">Casos reales</a>
+      <a href="../tienda/">Plantillas y recursos</a>
+      <a class="nav-cta" href="https://www.linkedin.com/in/bryan-roman-ai" target="_blank" rel="noopener">Agendar reunión</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header>
+    <div class="eyebrow">Evidencia técnica y analítica</div>
+    <h1>Casos reales construidos y <span>verificables</span></h1>
+    <p class="lead">Cada proyecto listado aquí existe en código real, cuenta con pruebas automáticas o está publicado con datos y fuentes abiertas. Ningún ejemplo utiliza información interna de ningún empleador.</p>
+  </header>
+
+  <section id="datos">
+    <div class="card card-highlight">
+      <span class="tag tag-green">Analítica reproducible · Ecuador y LATAM</span>
+      <h2>1. Laboratorio de Datos y Econometría Financiera</h2>
+      <p>Colección open source de estudios reproducibles con datos públicos oficiales (Banco Mundial, NOAA, Atlas de Complejidad Económica de Harvard, Superintendencia de Bancos y Banco Central del Ecuador), verificación criptográfica SHA-256 y pruebas de robustez estadística.</p>
+      <ul>
+        <li><strong>Condiciones para que las pymes de Ecuador usen IA frente a la región:</strong> diagnóstico comparado de internet, banda ancha, creación de empresas y crédito al sector privado frente a LATAM, EE. UU. y España.</li>
+        <li><strong>Econometría de la Morosidad del Crédito de Consumo en Ecuador (2003–2025):</strong> limpieza en Python + OpenRefine, modelos MCO con errores robustos Newey-West HAC y actualización 2026 verificada.</li>
+        <li><strong>Simulador «Costo Real del Crédito»:</strong> aplicación web estática open source (MIT) con tasas oficiales de Ecuador, Colombia y Perú y <strong>50 pruebas automáticas</strong>.</li>
+      </ul>
+      <div class="actions" style="margin-top:8px;">
+        <a class="cta" href="https://bryan-roman-ai.github.io/laboratorio-datos/" target="_blank" rel="noopener">Abrir Laboratorio de Datos</a>
+        <a class="cta-ghost" href="https://bryan-roman-ai.github.io/econometria-morosidad-ecuador/" target="_blank" rel="noopener">Ver estudio de morosidad</a>
+        <a class="cta-ghost" href="https://bryan-roman-ai.github.io/costo-real-credito/" target="_blank" rel="noopener">Probar simulador (50 pruebas)</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="multiagente">
+    <div class="card">
+      <span class="tag">IA en producción · QA determinista</span>
+      <h2>2. Orquestación multiagente con compuertas anti-alucinación</h2>
+      <p>Arquitectura propia donde múltiples modelos de IA (Claude y Gemini) se reparten tareas por complejidad y se auditan entre sí bajo supervisión humana, con reglas fijas que impiden publicar errores.</p>
+      <ul>
+        <li><strong>Compuerta anti-cifras sin fuente:</strong> un programa sin IA comprueba que cada número esté respaldado literalmente en fuentes oficiales o académicas; si falla, el borrador se rechaza automáticamente.</li>
+        <li><strong>Control de presupuesto y cuota:</strong> enrutamiento por complejidad (código determinista → modelos livianos → modelos avanzados solo cuando hace falta) y topes diarios obligatorios.</li>
+        <li><strong>Doctor de Prompts y evaluación continua:</strong> auditoría determinista de prompts de producción, pruebas de regresión y monitoreo de métricas reales con algoritmos de bandit.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="buho">
+    <div class="card">
+      <span class="tag">Seguridad y cumplimiento LOPDP · 59 pruebas</span>
+      <h2>3. Arquitectura de privacidad por diseño (proyecto Búho)</h2>
+      <p>Diseño e ingeniería de software orientado a vigilancia operativa responsable en Ecuador, construido desde cero bajo principios de minimización de datos y cumplimiento de la Ley Orgánica de Protección de Datos Personales (LOPDP).</p>
+      <ul>
+        <li><strong>Control de acceso estricto:</strong> contraseñas con <code>argon2id</code> (mín. 12 caracteres), 2FA TOTP obligatorio para roles con acceso a video y roles diferenciados (Dueño, Auditor, Solo lectura sin video).</li>
+        <li><strong>Integridad y trazabilidad:</strong> bitácora encadenada con HMAC verificable ante alteraciones, enlaces firmados con caducidad de 15 minutos y respaldo cifrado diario.</li>
+        <li><strong>Privacidad por diseño:</strong> credenciales cifradas en reposo (Fernet/HKDF), purga automática del video continuo a 15 días, cero librerías biométricas ni reconocimiento facial y kit documental LOPDP (cartel con QR, aviso y ponderación).</li>
+        <li><strong>Verificación técnica:</strong> 59 pruebas automatizadas documentadas contra código real.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="apps">
+    <div class="card">
+      <span class="tag">Desarrollo propio · Web local y Android</span>
+      <h2>4. Herramientas web sin servidor y APKs Android propias</h2>
+      <p>Construcción de software ligero adaptado a necesidades reales, sin servidores costosos ni suscripciones innecesarias:</p>
+      <ul>
+        <li><strong>APKs Android nativas para uso personal:</strong> desarrollo, compilación y firma desde consola de aplicaciones Android propias — por ejemplo <strong>RetroPlay v3.1</strong> (APK nativa Android / Android TV, <code>minSdk 26 / targetSdk 34</code>, interfaz horizontal para control remoto).</li>
+        <li><strong>6 herramientas interactivas HTML sin servidor:</strong> catálogo de pedidos por WhatsApp, cotizador con margen y comisiones, planificador, constructor de prompts, verificador anti-estafas y Semáforo de Seguridad (todo corre localmente en el navegador).</li>
+        <li><strong>Prototipado UX/UI asistido por IA:</strong> aplicaciones web ligeras como <strong>AuraMap</strong> (Google AI Studio) y <strong>Norte</strong> (tablero visual de metas financieras 100 % local).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="banner-muted">
+    <div>
+      <h3>¿Quieres aplicar este enfoque a tu equipo o proceso?</h3>
+      <p class="muted">Podemos empezar por un taller in-company de 4 horas o un diagnóstico de automatización a 90 días.</p>
+    </div>
+    <a class="cta" href="https://www.linkedin.com/in/bryan-roman-ai" target="_blank" rel="noopener">Conversemos en LinkedIn</a>
+  </section>
+
+  <footer class="muted">
+    <span><strong>Bryan Román</strong> · Casos técnicos verificables · Cuenca, Ecuador.</span>
+    <span><a href="../">Inicio</a> · <a href="../formacion-ia/">Formación IA</a> · <a href="../consultoria-ia/">Consultoría</a></span>
+  </footer>
+</main>
+<script data-goatcounter="https://bryan-roman-ai.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
